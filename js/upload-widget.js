@@ -236,16 +236,30 @@ function uploadData(file){
         $j("#oalm_drop_status").html(Math.round(percent)+"% uploaded... "+seconds_remaining_text);
         //$j("#oalm_drop_status").html(Math.round(percent)+"% uploaded... please wait");
     }, false);
-    ajax.addEventListener("load", function(event){
-        response = JSON.parse(event.target.responseText);
-        responsetext = '';
-        if (response.status == 'error') {
+        ajax.addEventListener("load", function(event){
+        var response;
+        var errorMessage = "Upload failed. Please refresh the page and try again.";
+        var responsetext = '';
+
+        if (event.target.status >= 200 && event.target.status < 300) {
+            try {
+                response = JSON.parse(event.target.responseText);
+            } catch (error) {
+                response = null;
+            }
+        }
+
+        if (response && response.status === 'error') {
             $j('#oalm_drop_text').html('<img alt="" src="' + oalm.wp_site_url + '/wp-includes/images/smilies/frownie.png">');
-            responsetext = response.errortext;
-        } else {
+            responsetext = response.errortext || errorMessage;
+        } else if (response && response.status === 'success') {
             $j('#oalm_drop_text').html(completeSVG + "<br>Uploaded file will begin processing momentarily...");
             setTimeout(checkProcessingStatus, 500);
+        } else {
+            $j('#oalm_drop_text').html('<img alt="" src="' + oalm.wp_site_url + '/wp-includes/images/smilies/frownie.png">');
+            responsetext = errorMessage;
         }
+
         $j("#oalm_drop_status").html(responsetext);
         $j("#oalm_drop_progressBar").hide();
         $j("#oalm_drop_filename").hide();
