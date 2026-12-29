@@ -99,8 +99,9 @@ $j(document).ready(function() {
     // wire up reset button
     $j("#oalm_reset_button").click(function(){
 		$j.ajax({
-			type: "GET",
-			url: oalm.wp_ajax_url + "?action=oalm_ack_complete",
+			type: "POST",
+			url: oalm.wp_ajax_url,
+            data: {action: "oalm_ack_complete", _ajax_nonce: oalm.import_nonce},
 		});
         $j("#oalm_drop_text").html('<img src="' + oalm.wp_site_url + '/wp-includes/images/wpspin-2x.gif"><br>Resetting...');
         $j("#oalm_drop_text").show();
@@ -127,6 +128,7 @@ function checkProcessingStatus(){
     var ajax = new XMLHttpRequest();
     var formdata = new FormData();
     formdata.append('action','oalm_import_status');
+    formdata.append('_ajax_nonce', oalm.import_nonce);
     ajax.addEventListener("load", function(event){
         // not really percent, it returns 0..1000 instead of 0..100
         response = JSON.parse(event.target.responseText);
@@ -167,8 +169,9 @@ function checkProcessingStatus(){
             $j('#oalm_drop_text').hide();
             $j('#oalm_import_output').html(response.output);
             $j.ajax({
-                type: "GET",
-                url: oalm.wp_ajax_url + "?action=oalm_ack_complete",
+                type: "POST",
+                url: oalm.wp_ajax_url,
+                data: {action: "oalm_ack_complete", _ajax_nonce: oalm.import_nonce},
             });
             setTimeout(checkProcessingStatus, 500);
         } else {
@@ -212,6 +215,7 @@ function uploadData(file){
     $j('.upload-area').css("cursor","wait");
     formdata = new FormData();
     formdata.append('action','oalm_process_import_upload');
+    formdata.append('_ajax_nonce', oalm.import_nonce);
     formdata.append('oalm_file',file);
     var started_at = new Date();
     var ajax = new XMLHttpRequest();
