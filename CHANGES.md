@@ -1,3 +1,8 @@
+#### Unreleased
+
+* SECURITY FIX: Restrict dues import requests to authorized administrators and protect them against cross-site request forgery.
+* Show an error instead of reporting success when an upload request fails.
+
 #### 2.7.1 / 2026-08-11
 
 * Fix a crash caused by dependencies getting checked before `plugins_loadad`
