@@ -70,23 +70,23 @@ pay them <a href="<?php echo get_option('oadueslookup_dues_url') ?>">here</a>.</
                 $thedate = getdate();
 if ($max_dues_year >= $thedate['year']) {
     ?><span class="oalm_dues_good">Your dues are current.</span><?php
-if (($scouting_verify_status === "Never Run") || ($scouting_verify_status === "Member ID Not Found")) {
-    ?><br><span class="oalm_dues_bad">However, your OA
-                        membership is not currently valid because we could not
-                        verify your Scouting Membership status (see
-                        below)</span><?php
-} elseif ($max_dues_year < get_option('oadueslookup_max_dues_year')) {
-    ?><br><a href="<?php echo htmlspecialchars(get_option('oadueslookup_dues_url')) ?>">Click here to pay next year's dues online.</a><?php
-}
 } else {
     ?><span class="oalm_dues_bad">Your dues are not current.</span><?php
-if (($scouting_verify_status !== "Never Run") && ($scouting_verify_status !== "Member ID Not Found")) {
+}
+if ($scouting_verify_status === "Never Run" || $scouting_verify_status === "Member ID Not Found") {
+    ?><br><span class="oalm_dues_bad">Your OA membership is not currently valid because we could not verify your Scouting membership status (see below).</span><?php
+} elseif ($scouting_reg !== "Registered") {
+    ?><br><span class="oalm_dues_bad">Your OA membership is not currently valid because your Scouting registration is not current (see below).</span><?php
+} elseif ($max_dues_year >= $thedate['year']) {
+    if ($max_dues_year < get_option('oadueslookup_max_dues_year')) {
+        ?><br><a href="<?php echo htmlspecialchars(get_option('oadueslookup_dues_url')) ?>">Click here to pay next year's dues online.</a><?php
+    }
+} else {
     ?><br><a href="<?php echo htmlspecialchars(get_option('oadueslookup_dues_url')) ?>">Click here to pay your dues online.</a>
                             <p><strong>NOTE:</strong> If you already made a payment more recently than <?php esc_html_e(get_option('oadueslookup_last_update')) ?> it is not yet reflected here.</p><?php
 }
-if (get_option('oadueslookup_dues_register') === "1") {
+if ($max_dues_year < $thedate['year'] && get_option('oadueslookup_dues_register') === "1") {
     ?><p><strong>NOTE:</strong>  <?php esc_html_e(get_option('oadueslookup_dues_register_msg')) ?></p><?php
-}
 }
 ?></td></tr>
 <tr><th>Last Dues Payment</th><td class="oalm_value"><?php echo htmlspecialchars($dues_paid_date) ?></td><td class="oalm_desc"></td></tr>

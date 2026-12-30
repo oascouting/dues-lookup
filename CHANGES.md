@@ -1,3 +1,7 @@
+#### unreleased changes
+
+* Hide dues payment links in lookup results when Scouting registration is not current, and explain when registration cannot be verified. (#54)
+
 #### 2.7.2 / 2026-12-30
 
 * SECURITY FIX: Restrict dues import requests to authorized administrators and protect them against cross-site request forgery.
