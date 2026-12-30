@@ -1,9 +1,9 @@
 {
     "name": "oabsa/dues-lookup",
     "description": "Wordpress plugin to use in conjunction with OA LodgeMaster to allow members to look up when they last paid dues",
-    "version": "2.7.1",
+    "version": "2.7.2",
     "require": {
-        "phpoffice/phpspreadsheet": "^5.0",
+        "phpoffice/phpspreadsheet": "^3.0",
         "afragen/wp-dependency-installer": "^4.3"
     },
     "require-dev": {
