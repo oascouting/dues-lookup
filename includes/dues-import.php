@@ -31,7 +31,8 @@ function oadueslookup_admin_enqueue_scripts() {
         wp_localize_script( 'oalm-upload-widget-js', 'oalm', array(
             'wp_ajax_url' => admin_url( 'admin-ajax.php' ),
             'wp_site_url' => site_url(),
-            'wp_admin_email' => get_bloginfo('admin_email','display')
+            'wp_admin_email' => get_bloginfo('admin_email','display'),
+            'import_nonce' => wp_create_nonce('oalm_import_actions')
         ));
     }
 }
@@ -103,8 +104,18 @@ if (!get_option('oadueslookup_use_cron')) {
     echo "</div>";
 } // END OF SETTINGS SCREEN
 
+function oadueslookup_verify_import_request() {
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(['message' => 'You do not have permission to manage dues imports.'], 403);
+    }
+
+    check_ajax_referer('oalm_import_actions');
+}
+
 add_action( 'wp_ajax_oalm_process_import_upload', 'oalm_process_import_upload' );
 function oalm_process_import_upload() {
+    oadueslookup_verify_import_request();
+
     if (isset($_FILES['oalm_file'])) {
         if (preg_match('/\.xlsx$/', $_FILES['oalm_file']['name'])) {
             // process file upload here
@@ -130,6 +141,8 @@ function oalm_process_import_upload() {
 
 add_action( 'wp_ajax_oalm_import_status', 'oalm_import_status' );
 function oalm_import_status() {
+    oadueslookup_verify_import_request();
+
     $dir = wp_upload_dir()['basedir'] . "/dues-lookup/";
     if (!file_exists($dir . 'import.xlsx')) {
         $status = [ 'status' => 'ready' ];
@@ -153,6 +166,8 @@ function oalm_import_status() {
  */
 add_action( 'wp_ajax_oalm_ack_complete', 'oalm_ack_complete' );
 function oalm_ack_complete() {
+    oadueslookup_verify_import_request();
+
     $dir = wp_upload_dir()['basedir'] . "/dues-lookup/";
     if (file_exists($dir . 'import.xlsx')) {
         unlink($dir . 'import.xlsx');
