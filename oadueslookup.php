@@ -3,7 +3,7 @@
  * Plugin Name: OA Dues Lookup
  * Plugin URI: https://github.com/oascouting/dues-lookup/
  * Description: Wordpress plugin to use in conjunction with OA LodgeMaster to allow members to look up when they last paid dues
- * Version: 2.7.1
+ * Version: 2.7.2
  * Requires at least: 5.9
  * Requires PHP: 8.1
  * Author: Dave Miller
